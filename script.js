@@ -329,12 +329,39 @@ function saveCheckpoint() {
   const content = document.querySelector(".page")
 
   localStorage.setItem("saveCheckpoint", content.innerHTML);
+  showToast("✨ Checkpoint safely saved! You can restore it anytime.");
 }
 
 function restoreCheckpoint(){
   const saved = localStorage.getItem('saveCheckpoint')
-  const restore = document.querySelector('.page')
-  restore.innerHTML = saved
+  if (saved) {
+    const restore = document.querySelector('.page')
+    restore.innerHTML = saved
+    showToast("✨ CV successfully restored to your last checkpoint!");
+  } else {
+    showToast("⚠️ No saved checkpoint found. Try saving first!");
+  }
+}
+
+// Toast Notification System
+function showToast(message) {
+  let toast = document.getElementById("toast-notification");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "toast-notification";
+    toast.className = "toast";
+    document.body.appendChild(toast);
+  }
+  
+  toast.textContent = message;
+  toast.classList.add("show");
+  
+  // Clear previous timeout if user clicks multiple times rapidly
+  if (toast.timeoutId) clearTimeout(toast.timeoutId);
+  
+  toast.timeoutId = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3000);
 }
 
 
