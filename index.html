@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV-erp format</title>
+    <link rel="icon" type="image/png" href="images/kgp-logo.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -14,18 +15,17 @@
     <div class="main">
         <div>
             <div class="flex buttoncont">
-                <button class="button2" onclick="toedit()">Edit</button>
-                <button class="button2" onclick="saveCheckpoint()">saveCheckpoint</button>
-                <button class="button2" onclick="restoreCheckpoint()">restoreCheckpoint</button>
-                <button class="button2" onclick="downloadPDF()">Download PDF</button>
-                <button class="button2" onclick="downloadHighPDF()">Download High quality PDF</button>
+                <button class="button2" onclick="toedit()" title="Enable editing mode for all fields">Edit</button>
+                <button class="button2" onclick="saveCheckpoint()" title="Save current CV state for recovery">Save Checkpoint</button>
+                <button class="button2" onclick="restoreCheckpoint()" title="Restore previously saved CV state">Restore Checkpoint</button>
+                <button class="button2" onclick="downloadHighPDF()" title="Download as high-quality PDF (use Microsoft Edge browser for best results)">Download High Quality PDF</button>
             </div>
             <div class="flex">
                 <div class="toolbar">
-                    <button class="button" onclick="format('bold')"><b>B</b></button>
-                    <button class="button" onclick="format('italic')"><b>I</b></button>
-                    <button class="button" onclick="format('underline')"><b>U</b></button>
-                    <button class="button" onclick="addLink()">Text to link</button>
+                    <button class="button" onclick="format('bold')" title="Make text bold"><b>B</b></button>
+                    <button class="button" onclick="format('italic')" title="Make text italic"><b>I</b></button>
+                    <button class="button" onclick="format('underline')" title="Underline text"><b>U</b></button>
+                    <button class="button" onclick="addLink()" title="Convert selected text to a hyperlink">Text to link</button>
                 </div>
             </div>
         </div>
@@ -44,11 +44,12 @@
                             <span class="collegename">Indian Institute of Technology Kharagpur</span>
                         </div>
                     </div>
-                    <div class="right">
-                        <div class="imgcont flex">
-                            <img src="images/candidate.png" alt="">
+                    <div class="right" id="photoSection">
+                        <div class="imgcont flex" onclick="handlePhotoClick(event)">
+                            <img src="images/candidate.png" alt="Candidate photo" id="candidatePhoto">
                         </div>
-
+                        <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="uploadPhoto(event)">
+                        <button class="button photo-remove-btn" onclick="removePhoto()" style="margin-top: 5px; width: 100%; display: none;">Remove Photo</button>
                     </div>
                 </div>
 
@@ -56,7 +57,7 @@
                 <div class="box margin">
                     <div>
                         <div class="cover"></div>
-                        <div class="font1 flex heading">EDUCATION</div>
+                        <div class="font1 flex heading editable">EDUCATION</div>
                         <div class="cover"></div>
                     </div>
                     <div class="contentbox education-box">
@@ -92,17 +93,30 @@
 
 
                 <div class="box margin">
-                    <div>
+                    <div class="heading-container">
                         <div>
                             <div class="cover"></div>
-                            <div class="font1 flex heading">WORK EXPERIENCES</div>
+                            <div class="font1 flex heading editable">WORK EXPERIENCES</div>
                             <div class="cover"></div>
+                        </div>
+                        <div class="box-controls">
+                            <button class="button move-btn" onclick="removeBox(this)" title="Delete this entire section">✕ Remove</button>
+                            <button class="button move-btn" onclick="showAddBoxDialog(this)" title="Add a new section">+ Add Section</button>
+                            <button class="button move-btn" onclick="moveBox(this, -1)" title="Move this section up">↑ Up</button>
+                            <button class="button move-btn" onclick="moveBox(this, 1)" title="Move this section down">↓ Down</button>
                         </div>
                     </div>
                     <div class="contentbox add-new-topic">
                         <div class="html-append">
                             <div class="topic">
-                                <span class="font2 editable">Enter your topic</span>
+                                <div>
+                                    <span class="font2 editable">Enter your topic</span>
+                                    <div class="item-controls">
+                                        <button class="removebutton button" onclick="remove(this)" title="Delete this item">Remove</button>
+                                        <button class="button" onclick="moveItem(this, -1)" title="Move this item up">↑</button>
+                                        <button class="button" onclick="moveItem(this, 1)" title="Move this item down">↓</button>
+                                    </div>
+                                </div>
                                 <span class="font2  editable">date e.g Jun 2022 - Jul2022</span>
                             </div>
                             <div class="relative">
@@ -118,7 +132,7 @@
                             </div>
                         </div>
                         <div>
-                            <button onclick="addtopic(this)" class="button visibility">add new topic</button>
+                            <button onclick="addtopic(this)" class="button visibility" title="Add a new topic/entry to this section">add new topic</button>
                         </div>
                     </div>
 
@@ -126,15 +140,28 @@
 
 
                 <div class="box margin">
-                    <div>
+                    <div class="heading-container">
                         <div class="cover"></div>
-                        <div class="font1 flex heading">INTERSHIPS AND PROJECTS</div>
+                        <div class="font1 flex heading editable">INTERSHIPS AND PROJECTS</div>
                         <div class="cover"></div>
+                        <div class="box-controls">
+                            <button class="button move-btn" onclick="removeBox(this)" title="Delete this entire section">✕ Remove</button>
+                            <button class="button move-btn" onclick="showAddBoxDialog(this)" title="Add a new section">+ Add Section</button>
+                            <button class="button move-btn" onclick="moveBox(this, -1)" title="Move this section up">↑ Up</button>
+                            <button class="button move-btn" onclick="moveBox(this, 1)" title="Move this section down">↓ Down</button>
+                        </div>
                     </div>
                     <div class="contentbox add-new-topic">
                         <div class="html-append">
                             <div class="topic">
-                                <span class="font2 editable">Enter your topic</span>
+                                <div>
+                                    <span class="font2 editable">Enter your topic</span>
+                                    <div class="item-controls">
+                                        <button class="removebutton button" onclick="remove(this)" title="Delete this item">Remove</button>
+                                        <button class="button" onclick="moveItem(this, -1)" title="Move this item up">↑</button>
+                                        <button class="button" onclick="moveItem(this, 1)" title="Move this item down">↓</button>
+                                    </div>
+                                </div>
                                 <span class="font2 editable">date e.g Jun 2022 - Jul2022</span>
                             </div>
                             <div class="relative">
@@ -146,17 +173,23 @@
                             </div>
                         </div>
                         <div>
-                            <button onclick="addtopic(this)" class="button visibility">add new topic</button>
+                            <button onclick="addtopic(this)" class="button visibility" title="Add a new topic/entry to this section">add new topic</button>
                         </div>
                     </div>
                 </div>
 
 
                 <div class="box margin">
-                    <div>
+                    <div class="heading-container">
                         <div class="cover"></div>
-                        <div class="font1 flex heading">AWARDS AND ACHIEVEMENTS</div>
+                        <div class="font1 flex heading editable">AWARDS AND ACHIEVEMENTS</div>
                         <div class="cover"></div>
+                        <div class="box-controls">
+                            <button class="button move-btn" onclick="removeBox(this)" title="Delete this entire section">✕ Remove</button>
+                            <button class="button move-btn" onclick="showAddBoxDialog(this)" title="Add a new section">+ Add Section</button>
+                            <button class="button move-btn" onclick="moveBox(this, -1)" title="Move this section up">↑ Up</button>
+                            <button class="button move-btn" onclick="moveBox(this, 1)" title="Move this section down">↓ Down</button>
+                        </div>
                     </div>
                     <div class="contentbox">
                         <div class="relative">
@@ -171,40 +204,67 @@
 
 
                 <div class="box margin">
-                    <div>
+                    <div class="heading-container">
                         <div class="cover"></div>
-                        <div class="font1 flex heading">SKILLS AND EXPERTISE</div>
+                        <div class="font1 flex heading editable">SKILLS AND EXPERTISE</div>
                         <div class="cover"></div>
+                        <div class="box-controls">
+                            <button class="button move-btn" onclick="removeBox(this)" title="Delete this entire section">✕ Remove</button>
+                            <button class="button move-btn" onclick="showAddBoxDialog(this)" title="Add a new section">+ Add Section</button>
+                            <button class="button move-btn" onclick="moveBox(this, -1)" title="Move this section up">↑ Up</button>
+                            <button class="button move-btn" onclick="moveBox(this, 1)" title="Move this section down">↓ Down</button>
+                        </div>
                     </div>
                     <div class="contentbox">
                         <div class="relative">
-                            <ul class="lists skills">
-                                <li>
-                                    <span class="font2">Programming Languages: </span>
-                                    <span class="editable font3" contenteditable="true">C++ | Python | C | Java script |
-                                        Java</span>
+                            <ul class="lists skills skills-container">
+                                <li class="skill-part">
+                                    <span class="font2 editable">Programming Languages: </span>
+                                    <span class="editable font3">C++ | Python | C | Java script | Java</span>
+                                    <span class="skill-controls">
+                                        <button class="button" onclick="removeSkillPart(this)" title="Delete this skill category">✕</button>
+                                        <button class="button" onclick="moveSkillPart(this, -1)" title="Move this skill category up">↑</button>
+                                        <button class="button" onclick="moveSkillPart(this, 1)" title="Move this skill category down">↓</button>
+                                    </span>
                                 </li>
-                                <li>
-                                    <span class="font2">Libraries/Frameworks: </span>
-                                    <span class="editable font3" contenteditable="true">&nbsp;Numpy, Pandas,
-                                        Matplotlib,</span>
+                                <li class="skill-part">
+                                    <span class="font2 editable">Libraries/Frameworks: </span>
+                                    <span class="editable font3">Numpy, Pandas, Matplotlib,</span>
+                                    <span class="skill-controls">
+                                        <button class="button" onclick="removeSkillPart(this)" title="Delete this skill category">✕</button>
+                                        <button class="button" onclick="moveSkillPart(this, -1)" title="Move this skill category up">↑</button>
+                                        <button class="button" onclick="moveSkillPart(this, 1)" title="Move this skill category down">↓</button>
+                                    </span>
                                 </li>
-                                <li>
-                                    <span class="font2">Software/Tools: </span>
-                                    <span class="editable font3" contenteditable="true">&nbsp;Jupitor Notebook,&nbsp;
-                                        Arduino IDE, Solidworks,&nbsp; Autocad, Kali Linux</span>
+                                <li class="skill-part">
+                                    <span class="font2 editable">Software/Tools: </span>
+                                    <span class="editable font3">Jupitor Notebook, Arduino IDE, Solidworks, Autocad, Kali Linux</span>
+                                    <span class="skill-controls">
+                                        <button class="button" onclick="removeSkillPart(this)" title="Delete this skill category">✕</button>
+                                        <button class="button" onclick="moveSkillPart(this, -1)" title="Move this skill category up">↑</button>
+                                        <button class="button" onclick="moveSkillPart(this, 1)" title="Move this skill category down">↓</button>
+                                    </span>
                                 </li>
                             </ul>
+                            <div>
+                                <button class="button" onclick="addSkillPart(this)" title="Add a new skill category">+ Add new skill part</button>
+                            </div>
                         </div>
                     </div>
                 </div>
 
 
                 <div class="box margin">
-                    <div>
+                    <div class="heading-container">
                         <div class="cover"></div>
-                        <div class="font1 flex heading">COURSEWORK INFORMATION</div>
+                        <div class="font1 flex heading editable">COURSEWORK INFORMATION</div>
                         <div class="cover"></div>
+                        <div class="box-controls">
+                            <button class="button move-btn" onclick="removeBox(this)" title="Delete this entire section">✕ Remove</button>
+                            <button class="button move-btn" onclick="showAddBoxDialog(this)" title="Add a new section">+ Add Section</button>
+                            <button class="button move-btn" onclick="moveBox(this, -1)" title="Move this section up">↑ Up</button>
+                            <button class="button move-btn" onclick="moveBox(this, 1)" title="Move this section down">↓ Down</button>
+                        </div>
                     </div>
                     <div class="contentbox">
                         <div class="relative">
@@ -218,15 +278,28 @@
                 </div>
 
                 <div class="box margin">
-                    <div>
+                    <div class="heading-container">
                         <div class="cover"></div>
-                        <div class="font1 flex heading">POSITIONS OF RESPONSIBILITY</div>
+                        <div class="font1 flex heading editable">POSITIONS OF RESPONSIBILITY</div>
                         <div class="cover"></div>
+                        <div class="box-controls">
+                            <button class="button move-btn" onclick="removeBox(this)" title="Delete this entire section">✕ Remove</button>
+                            <button class="button move-btn" onclick="showAddBoxDialog(this)" title="Add a new section">+ Add Section</button>
+                            <button class="button move-btn" onclick="moveBox(this, -1)" title="Move this section up">↑ Up</button>
+                            <button class="button move-btn" onclick="moveBox(this, 1)" title="Move this section down">↓ Down</button>
+                        </div>
                     </div>
                     <div class="contentbox add-new-topic">
                         <div class="html-append">
                             <div class="topic">
-                                <span class="font2 editable">Enter your topic</span>
+                                <div>
+                                    <span class="font2 editable">Enter your topic</span>
+                                    <div class="item-controls">
+                                        <button class="removebutton button" onclick="remove(this)" title="Delete this item">Remove</button>
+                                        <button class="button" onclick="moveItem(this, -1)" title="Move this item up">↑</button>
+                                        <button class="button" onclick="moveItem(this, 1)" title="Move this item down">↓</button>
+                                    </div>
+                                </div>
                                 <span class="font2 editable">date e.g Jun 2022 - Jul2022</span>
                             </div>
                             <div class="relative">
@@ -238,7 +311,7 @@
                             </div>
                         </div>
                         <div>
-                            <button onclick="addtopic(this)" class="button visibility">add new topic</button>
+                            <button onclick="addtopic(this)" class="button visibility" title="Add a new topic/entry to this section">add new topic</button>
                         </div>
                     </div>
 
@@ -246,10 +319,16 @@
 
 
                 <div class="box margin">
-                    <div>
+                    <div class="heading-container">
                         <div class="cover"></div>
-                        <div class="font1 flex heading">EXTRA CURRCULAR ACTIVITIES</div>
+                        <div class="font1 flex heading editable">EXTRA CURRCULAR ACTIVITIES</div>
                         <div class="cover"></div>
+                        <div class="box-controls">
+                            <button class="button move-btn" onclick="removeBox(this)" title="Delete this entire section">✕ Remove</button>
+                            <button class="button move-btn" onclick="showAddBoxDialog(this)" title="Add a new section">+ Add Section</button>
+                            <button class="button move-btn" onclick="moveBox(this, -1)" title="Move this section up">↑ Up</button>
+                            <button class="button move-btn" onclick="moveBox(this, 1)" title="Move this section down">↓ Down</button>
+                        </div>
                     </div>
                     <div class="contentbox">
                         <div class="relative">
@@ -268,6 +347,17 @@
             </div>
         </div>
 
+    </div>
+
+    <!-- Add Box Dialog Modal -->
+    <div id="addBoxModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+        <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:white; padding:30px; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,0.2); min-width:300px;">
+            <h3 style="margin-bottom: 20px; font-family: Open Sans, sans-serif;">Select Section Type to Add:</h3>
+            <button class="button" onclick="addBoxOfType('big-topicwise')" style="width:100%; margin:10px 0; padding:10px; font-size:14px;" title="Add a section with multiple topics, dates, and descriptions">📝 Big Topicwise (like Internships)</button>
+            <button class="button" onclick="addBoxOfType('small-topicwise')" style="width:100%; margin:10px 0; padding:10px; font-size:14px;" title="Add a section with categories and items">🎯 Small Topicwise (like Skills)</button>
+            <button class="button" onclick="addBoxOfType('listwise')" style="width:100%; margin:10px 0; padding:10px; font-size:14px;" title="Add a simple bulleted section">📋 Listwise (like Coursework)</button>
+            <button class="button button2" onclick="closeAddBoxDialog()" style="width:100%; margin:10px 0; padding:10px; font-size:14px; background-color: #ccc;" title="Cancel and close this dialog">Cancel</button>
+        </div>
     </div>
 </body>
 

@@ -166,14 +166,83 @@
 
 
 
-
 .heading{
     background-color: #E1E9F0;
 }
+
+.heading.editable:hover {
+    background-color: #d0dce8;
+    cursor: text;
+}
+
+
+.box-controls {
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.heading-container:hover .box-controls {
+    opacity: 1;
+}
+
+.move-btn {
+    padding: 2px 6px !important;
+    font-size: 12px;
+    cursor: pointer;
+    background-color: rgb(173, 216, 230) !important;
+}
+
+.move-btn:hover {
+    background-color: rgb(100, 149, 237) !important;
+}
+
+.item-controls {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.item-controls .button {
+    padding: 2px 4px !important;
+    font-size: 11px !important;
+    margin: 0 2px !important;
+}
+
+.item-controls .removebutton {
+    padding: 2px 6px !important;
+    font-size: 11px !important;
+    background-color: rgb(255, 180, 180) !important;
+}
+
+.right {
+    position: relative;
+}
+
+.right .imgcont {
+    cursor: pointer;
+    position: relative;
+    transition: opacity 0.2s;
+    height: 90px;
+    width: 90px;
+}
+
+.right .imgcont:hover {
+    opacity: 0.8;
+}
+
+.photo-remove-btn {
+    font-size: 12px;
+    padding: 4px 6px !important;
+    background-color: rgb(255, 107, 107) !important;
+    color: white;
+}
+
 .education-box{
     display: grid;
     position: relative;
-    
+
 }
 
 .contentbox th{
@@ -183,7 +252,10 @@
 .topic{
     display: flex;
     justify-content: space-between;
+    align-items: flex-start;
     padding: 3px;
+    gap: 8px;
+    flex-wrap: wrap;
 }
 
 
@@ -248,8 +320,20 @@
   }
 
   /* Hide UI elements */
-  .button, .button2 { 
-    display: none;
+  .button, .button2, .toolbar, .buttoncont {
+    display: none !important;
+  }
+
+  /* Hide empty photo section during print */
+  #photoSection {
+    visibility: hidden;
+    height: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  #photoSection * {
+    display: none !important;
   }
 
   /* Prevent page breaks inside sections */
@@ -258,4 +342,25 @@
   .maincontent {
     page-break-inside: avoid;
   }
+}
+
+.skill-part {
+    position: relative;
+}
+
+.skill-controls {
+    display: inline-flex;
+    gap: 2px;
+    margin-left: 4px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.skill-part:hover .skill-controls {
+    opacity: 1;
+}
+
+.skill-controls .button {
+    padding: 2px 4px !important;
+    font-size: 10px !important;
 }
